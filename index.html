@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بداية حوار — الموقع الرسمي</title>
+<meta name="description" content="منصة تهتم بتنمية قدرات الأطفال، تعزيز الكلام الصحيح، ودعم مهارات التواصل بخطوات بسيطة وآمنة… هنا يبدأ كل طفل رحلته في التعبير بثقة">
+<style>
+:root{
+  --accent:#0f1e90;
+  --dark:#006c67;
+  --muted:#002672;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,Helvetica,sans-serif;background:#f5fbfb;color:var(--dark);line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+header{background:linear-gradient(90deg,var(--accent),#00798f);color:white;padding:20px 0}
+.container{max-width:1100px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand .logo{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-weight:800}
+nav{margin-top:12px;flex-wrap:wrap}
+nav a{color:rgba(255,255,255,0.95);margin-left:10px;font-weight:700;font-size:14px}
+.hero{display:flex;flex-direction:column;gap:12px;padding:18px 0}
+.hero h1{font-size:28px;margin:0;line-height:1.2}
+.hero p{margin:0;color:rgba(255,255,255,0.95);max-width:100%}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--dark);color:white;text-decoration:none;font-weight:700;cursor:pointer;text-align:center}
+main{margin-top:18px}
+.grid{display:grid;gap:16px}
+.services{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.card h3{margin:8px 0;font-size:16px}
+.card h2{margin-bottom:12px;font-size:20px}
+.gallery{display:flex;gap:8px;flex-wrap:wrap}
+.gallery img{width:calc(50% - 4px);border-radius:8px;object-fit:cover}
+form{display:grid;gap:10px}
+label{font-weight:700;font-size:14px}
+input,textarea,select{padding:10px;border-radius:8px;border:1px solid #e6eef0;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .col{flex:1;min-width:120px}
+footer{margin-top:28px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+.top-contact{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.phone-btn{background:white;padding:8px 12px;border-radius:10px;color:var(--dark);font-weight:800;text-decoration:none;font-size:14px}
+.badges{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.video-wrap{border-radius:12px;overflow:hidden;width:100%;max-width:400px}
+
+/* ---------- مودال خيارات الحجز ---------- */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9998;}
+#bookingModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.25);z-index:9999;width:90%;max-width:320px;text-align:center;direction:rtl;}
+#bookingModal h3{margin-top:0;margin-bottom:12px;font-size:18px}
+.modal-option{display:block;padding:12px 14px;margin:8px 0;border-radius:8px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;font-size:14px}
+.modal-close{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:8px;background:#e6e6e6;color:#222;font-weight:700;cursor:pointer;font-size:14px}
+
+/* زر اتصال ثابت أسفل */
+.floating-call{position:fixed;left:20px;bottom:20px;z-index:9999;}
+.floating-call a{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0f1e90;color:white;border-radius:999px;box-shadow:0 8px 24px rgba(15,30,144,0.2);text-decoration:none;font-weight:800;font-size:14px}
+
+/* زر موقع جديد */
+.floating-call.site-link{right:20px; left:auto;bottom:20px;}
+.floating-call.site-link a img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+
+@media(min-width:600px){
+  .hero h1{font-size:32px}
+  .hero p{font-size:16px}
+  nav a{font-size:15px}
+}
+@media(min-width:900px){
+  .hero{flex-direction:row;justify-content:space-between;align-items:center}
+  .hero h1{font-size:40px}
+  .hero p{max-width:480px;font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div>
+<div class="brand">
+<div class="logo">
+<img src="شعار بداية حوار.jpg" alt="شعار بداية حوار" style="max-width:48px; max-height:48px; object-fit:contain">
+</div>
+<div>
+<div style="font-size:18px;font-weight:900">بداية حوار</div>
+<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-top:2px">تخاطب - سلوك - تواحد - لغة - جلسات - تفاعل </div>
+</div>
+</div>
+<div class="badges">
+<span style="background:rgba(255,255,255,0.12);padding:6px 8px;border-radius:8px;font-weight:700">خدمة داخل مكة</span>
+<span style="background:rgba(255,255,255,0.12);padding:6px 8px;border-radius:8px;font-weight:700">فريق مدرّب</span>
+</div>
+</div>
+<div class="top-contact">
+<a class="phone-btn" href="tel:+0590695807">0590695807</a>
+<a class="btn" href="javascript:void(0)" onclick="openBookingModal()">احجز الآن</a>
+</div>
+</div>
+<nav style="margin-top:12px">
+<a href="#services">خدماتنا</a>
+<a href="#packages">الباقات</a>
+<a href="#gallery">معرض</a>
+<a href="#about">من نحن</a>
+<a href="#contact">تواصل</a>
+</nav>
+<div class="hero">
+<div>
+<h1>حلول تخاطب وتنمية مهارات — بداية حوار</h1>
+<p>نقدّم خدمات شاملة للأطفال: علاج تأخر الكلام، تحسين النطق، تنمية اللغة، تعديل السلوك، وتنمية الانتباه والتركيز. يعمل فريق متخصص بخطط حديثة وأدوات تعليمية آمنة تناسب كل طفل</p>
+<div style="margin-top:12px">
+<a class="btn" href="#services">اطّلع على الخدمات</a>
+<a style="margin-inline-start:8px;background:transparent;border:2px solid white;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700" href="#contact">تواصل معنا</a>
+</div>
+</div>
+<video controls playsinline style="width:100%; height:auto; border-radius:12px;">
+  <source src="بداية حوار.mp4" type="video/mp4">
+  متصفحك لا يدعم تشغيل الفيديو
+</video>
+
+</div>
+</div>
+</header>
+
+<main class="container">
+
+<section id="services" class="grid services">
+<div class="card">
+<h3>جلسات تخاطب</h3>
+<p>جلسات فردية لتحسين النطق والكلام، تدريب على مخارج الحروف، تكوين الجمل، وتنمية المهارات اللغوية. نعتمد خطط مخصصة لكل طفل وبمتابعة أسبوعية</p>
+<ul>
+<li>تقييم اولي شامل</li>
+<li>خطة علاج واضحة للاهالي</li>
+<li>متابعة تطور الطفل شهريا</li>
+</ul>
+</div>
+<div class="card">
+<h3>تعديل السلوك</h3>
+<p>برامج مخصصة لمشاكل السلوك مثل فرط الحركة، ضعف الانتباه، العدوانية، صعوبة الجلوس، وصعوبات التواصل. يتم العمل بخطوات مدروسة وبجلسات عملية</p>
+<p><strong>يشمل </strong>تحليل السلوك - خطة تعدل واضحة - تدريب للاهل - متابعة للتقدم</p>
+</div>
+<div class="card">
+<h3>تأهيل أطفال التوحد </h3>
+<p>جلسات تطوير التواصل البصري، المهارات الاجتماعية، الاستجابة، واللغة باستخدام برامج عالمية معتمدة. مع إمكانية إعداد خطة منزلية للأهل</p>
+</div>
+<div class="card">
+<h3>تنمية المهارات اللغوية </h3>
+<p>تدريبات على الفهم، التعبير، طرح الأسئلة، الإجابة الصحيحة، وبناء الجمل بصورة سليمة</p>
+</div>
+</section>
+
+<section id="packages" style="margin-top:18px">
+<div class="card">
+<h2>باقاتنا الجاهزة (نماذج)</h2>
+<div style="display:grid;gap:10px">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<div class="card" style="flex:1;min-width:220px">
+<h3>الباقة الأساسية</h3>
+<p>جلسة تخاطب + تقييم لغوي بسيط + خطة تدريب أسبوعية.</p>
+<p><strong>سعر تقريبي:</strong> يبدأ من 99 ريال</p>
+</div>
+<div class="card" style="flex:1;min-width:220px">
+<h3>باقة تعديل السلوك</h3>
+<p>جلسة تحليل سلوك + خطة تعديل سلوكي + متابعة أسبوعية.</p>
+<p><strong>سعر تقريبي:</strong> يبدأ من 150 ريال</p>
+</div>
+<div class="card" style="flex:1;min-width:220px">
+<h3>باقة تنمية المهارات</h3>
+<p>جلسة تنمية مهارات + تدريبات تركيز + ملف أنشطة منزلي.</p>
+<p><strong>سعر تقريبي:</strong> يبدأ من 200 ريال</p>
+</div>
+</div>
+<p style="color:var(--muted)"> الأسعار تقريبية وتختلف حسب عمر الطفل ونوع الجلسات. للحصول على سعر دقيق يرجى التواصل عبر الأرقام أو نموذج الحجز. </p>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="margin-top:18px">
+<div class="card">
+<h2>معرض الصور </h2>
+<p>بداية حوار من افضل شركات مكة للتخاطب </p>
+<div class="gallery">
+<img alt="منارة مكة " src="روبي.jpg">
+<img alt="منارة مكة " src="ؤرلا.jpg">
+<img alt="خزان" src="بب.png">
+<img alt="بخار" src="الو.png">
+</div>
+</div>
+</section>
+
+<section id="booking" style="margin-top:18px">
+<div class="card">
+<h2>نموذج حجز / طلب خدمة</h2>
+<p>احجز دلوقتي مع بداية حوار </p>
+<form id="bookingForm" onsubmit="handleSubmit(event)" method="POST">
+<div class="row">
+<div class="col">
+<label>الاسم الكامل</label>
+<input type="text" name="name" id="name" required placeholder="مثال: محمد أحمد">
+</div>
+<div class="col">
+<label>الهاتف</label>
+<input type="tel" name="phone" id="phone" required placeholder="مثال: 05xxxxxxxx">
+</div>
+</div>
+<label>اختر الخدمة</label>
+<select name="service" id="service">
+<option>جلسات التخاطب وتحسين النطق</option>
+<option>علاج تأخر الكلام وتنمية اللغة</option>
+<option>تعديل السلوك وتنظيم الانفعالات</option>
+<option>تأهيل أطفال التوحد</option>
+<option>جلسات تنمية الانتباه والتركيز</option>
+</select>
+<label>المدينة/العنوان</label>
+<input name="address" id="address" placeholder="شارع، حي، أو موقع...">
+<label>ملاحظات</label>
+<textarea name="notes" id="notes" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
+<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+<button class="btn" type="submit">أرسل الطلب</button>
+<button type="button" onclick="saveDraft()" style="padding:10px 14px;border-radius:8px;border:1px solid #ccc;background:white">حفظ كمسودة</button>
+<div id="bookingMsg" style="margin-inline-start:8px;color:green;font-weight:700"></div>
+</div>
+<p style="color:var(--muted);margin-top:8px">بداية حوار… عنوان التميّز في تخاطب وتعليم الأطفال نقدّم برامج متكاملة لتنمية مهارات الأطفال وتعزيز التواصل، مع أساليب حديثة وآمنة لتطوير قدراتهم خطوة بخطوة</p>
+</div>
+</section>
+
+<section id="about" style="margin-top:18px">
+<div class="card">
+<h2>من نحن</h2>
+<p>بداية حوار مركز متخصص في جلسات التخاطب، تعديل السلوك، وتنمية مهارات اللغة للأطفال. فريقنا ملتزم بأحدث الأساليب التربوية وبرامج مخصّصة لكل طفل لضمان أفضل النتائج</p>
+<ul>
+<li>خبرة +5 سنوات في تعليم وتخاطب الأطفال</li>
+<li>أساليب وبرامج معتمدة وحديثة</li>
+<li>متابعة مستمرة وتقييم تطور الطفل</li>
+</ul>
+</div>
+</section>
+
+<section id="faq" style="margin-top:18px">
+<div class="card">
+<h2>الأسئلة الشائعة</h2>
+<details><summary>كيف أحجز جلسة؟</summary><p>يمكن الحجز عبر النموذج أعلاه أو الاتصال بالأرقام أو إرسال رسالة واتساب.</p></details>
+<details><summary>هل الجلسات آمنة للأطفال؟</summary><p>نعم، نستخدم أساليب تعليمية آمنة ومناسبة لكل الأعمار</p></details>
+<details><summary>كم تستغرق الجلسة عادة؟</summary><p>عادة 30–45 دقيقة لكل جلسة حسب عمر الطفل ونوع البرنامج.</p></details>
+</div>
+</section>
+
+<section id="contact" style="margin-top:18px" class="card">
+<h2>تواصل معنا</h2>
+<p>الهاتف: <a href="tel:+0590695807">0590695807</a> شفرة المستقبل<a href="tel:+01031878298">01031878298</a></p>
+<p>واتساب بداية حوار: <a href="https://wa.me/0590695807">0590695807</a></p>
+<p>واتساب شفرة المستقبل: <a href="https://wa.me/01031878298">01031878298</a></p>
+<p>البريد: <a href="mailto:alrwbym847@gmail.com">alrwbym847@gmail.com</a></p>
+<p>البريد: <a href="mailto:assem37387@gmail.com">assem37387@gmail.com</a></p>
+<p>ساعات العمل: 6 صباحًا — 12 مساءً</p>
+<div style="margin-top:10px">
+<a class="btn" href="tel:+0590695807">اتصل الآن 0590695807</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<p>شركة01031878298 شفرة المستقبل</p>
+<p style="font-size:13px;color:var(--muted)">شكرا لك علي توصلك معنا </p>
+</div>
+</footer>
+
+<!-- OVERLAY و مودال الحجز -->
+<div class="overlay" id="overlay"></div>
+<div id="bookingModal" aria-hidden="true">
+<h3>اختر طريقة التواصل</h3>
+<a class="modal-option" href="tel:+0590695807">📞 اتصال مباشر</a>
+<a class="modal-option" href="https://wa.me/0590695807" target="_blank" rel="noopener noreferrer">💬 فتح واتساب</a>
+<a class="modal-option" href="https://wa.me/01031878298" target="_blank" rel="noopener noreferrer">💬  فتح واتساب شفرة المستقبل </a>
+<div><button class="modal-close" onclick="closeBookingModal()">إغلاق</button></div>
+</div>
+
+<!-- زر اتصال عائم -->
+<div class="floating-call">
+<a href="tel:+0590695807" title="اتصل الآن">📞 اتصل الآن</a>
+</div>
+
+<!-- زر للموقع الجديد -->
+<div class="floating-call site-link">
+  <a href="https://assemahmed6532-cmyk.github.io/FutureCode-assem2/" target="_blank" title="اذهب للموقع">
+    <img src="WhatsApp Image 2025-11-10 at 01.16.45_dfbee650.jpg" alt="شعار الموقع">
+  </a>
+</div>
+
+<script>
+function openBookingModal(){
+document.getElementById('overlay').style.display='block';
+document.getElementById('bookingModal').style.display='block';
+document.getElementById('bookingModal').setAttribute('aria-hidden','false');
+}
+function closeBookingModal(){
+document.getElementById('overlay').style.display='none';
+document.getElementById('bookingModal').style.display='none';
+document.getElementById('bookingModal').setAttribute('aria-hidden','true');
+}
+document.getElementById('overlay').addEventListener('click', closeBookingModal);
+
+function handleSubmit(e){
+e.preventDefault();
+const data = {
+name: document.getElementById('name').value,
+phone: document.getElementById('phone').value,
+service: document.getElementById('service').value,
+address: document.getElementById('address').value,
+notes: document.getElementById('notes').value,
+date: new Date().toLocaleString('ar-SA')
+};
+const existing = JSON.parse(localStorage.getItem('manarat_bookings') || '[]');
+existing.push(data);
+localStorage.setItem('manarat_bookings', JSON.stringify(existing));
+document.getElementById('bookingMsg').textContent='✅ تم إرسال الطلب — سيتم التواصل عبر واتساب لتأكيد الخدمة';
+setTimeout(()=>document.getElementById('bookingMsg').textContent='',6000);
+document.getElementById('bookingForm').reset();
+const waText = encodeURIComponent(`📦 طلب خدمة من موقع بداية حوار 👤 الاسم: ${data.name} 📞 الهاتف: ${data.phone} 🧹 الخدمة: ${data.service} 📍 العنوان: ${data.address} 📝 ملاحظات: ${data.notes} 📅 التاريخ: ${data.date} يرجى تأكيد الطلب وشكرًا.`);
+window.open('https://wa.me/966569253590?text='+waText,'_blank');
+setTimeout(()=>{window.open('https://wa.me/201031878298?text='+waText,'_blank');},2000);
+}
+
+function saveDraft(){
+const draft = {
+name: document.getElementById('name').value,
+phone: document.getElementById('phone').value,
+service: document.getElementById('service').value,
+address: document.getElementById('address').value,
+notes: document.getElementById('notes').value,
+savedAt: new Date().toISOString()
+};
+localStorage.setItem('manarat_booking_draft',JSON.stringify(draft));
+alert('تم حفظ المسودة محليًا ✅');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+try{
+const draft=JSON.parse(localStorage.getItem('manarat_booking_draft'));
+if(draft){
+document.getElementById('name').value=draft.name||'';
+document.getElementById('phone').value=draft.phone||'';
+document.getElementById('service').value=draft.service||'جلسات التخاطب وتحسين النطق';
+document.getElementById('address').value=draft.address||'';
+document.getElementById('notes').value=draft.notes||'';
+}
+}catch(e){console.log(e);}
+});
+</script>
+
+</body>
+</html>
